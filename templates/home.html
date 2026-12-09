@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #263445;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #172b4d;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #64748b;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 13px 22px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .customer-btn {
+            background: #059669;
+        }
+
+        .customer-btn:hover {
+            background: #047857;
+        }
+
+        .booking-btn {
+            background: #7c3aed;
+        }
+
+        .booking-btn:hover {
+            background: #6d28d9;
+        }
+
+        .add-btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .welcome-card {
+            background: linear-gradient(120deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome-card h2 {
+            margin-bottom: 12px;
+        }
+
+        .welcome-card p {
+            color: #dbeafe;
+        }
+
+        .hotel-icon {
+            font-size: 65px;
+        }
+
+        .data-section {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .section-header h2 {
+            color: #172b4d;
+            margin-bottom: 7px;
+        }
+
+        .section-header p {
+            color: #8492a6;
+            font-size: 14px;
+        }
+
+        .count {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: #475569;
+            text-align: left;
+            padding: 16px;
+        }
+
+        td {
+            padding: 17px 16px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .status {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .available {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .booked {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .maintenance {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .edit-btn {
+            background: #e0edff;
+            color: #2563eb;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 35px;
+            color: #8492a6;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #8492a6;
+            font-size: 13px;
+        }
+
+        @media(max-width:650px) {
+            .container {
+                width: 94%;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .header-buttons {
+                width: 100%;
+            }
+
+            .nav-btn {
+                text-align: center;
+                flex: 1;
+            }
+
+            .welcome-card {
+                padding: 25px;
+            }
+
+            .hotel-icon {
+                font-size: 40px;
+            }
+
+            .data-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+
+        <div>
+            <h1>🏨 Hotel Management</h1>
+            <p>Manage your hotel rooms, customers and bookings easily.</p>
+        </div>
+
+        <div class="header-buttons">
+
+            <a href="/customers" class="nav-btn customer-btn">
+                👥 Customers
+            </a>
+
+            <a href="/bookings" class="nav-btn booking-btn">
+                📅 Bookings
+            </a>
+
+        </div>
+
+    </header>
+
+    <div class="welcome-card">
+
+        <div>
+            <h2>Welcome to Hotel Dashboard</h2>
+            <p>Manage your hotel rooms, prices and availability.</p>
+        </div>
+
+        <div class="hotel-icon">🏨</div>
+
+    </div>
+
+    <section class="data-section">
+
+        <div class="section-header">
+
+            <div>
+                <h2>🛏️ All Rooms</h2>
+                <p>View and manage your hotel rooms.</p>
+            </div>
+
+            <div>
+                <span class="count">
+                    Total Rooms: {{ rooms|length }}
+                </span>
+                <a href="/room_add" class="add-btn">+ Add Room</a>
+            </div>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Room Number</th>
+                        <th>Room Type</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for room in rooms %}
+
+                    <tr>
+
+                        <td>{{ room.id }}</td>
+
+                        <td><strong>#{{ room.room_number }}</strong></td>
+
+                        <td>{{ room.room_type }}</td>
+
+                        <td>₹{{ room.price }}</td>
+
+                        <td>
+                            <span class="status {% if room.status == 'Available' %}available{% elif room.status == 'Booked' %}booked{% else %}maintenance{% endif %}">
+                                {{ room.status }}
+                            </span>
+                        </td>
+
+                        <td class="actions">
+
+                            <a href="/room_edit/{{ room.id }}"
+                               class="edit-btn">Edit</a>
+
+                            <form action="/room_delete/{{ room.id }}"
+                                  method="post"
+                                  onsubmit="return confirm('Delete this room?')">
+
+                                <button class="delete-btn" type="submit">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            No rooms available. Please add your first room.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 Hotel Management System | All Rights Reserved
+    </footer>
+
+</div>
+
+</body>
+</html>

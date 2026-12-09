@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Room</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            outline: none;
+            font-size: 15px;
+            background: #fafafa;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.4);
+            background: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .cancel {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px;
+            background: #e9ecef;
+            color: #333;
+            text-decoration: none;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .cancel:hover {
+            background: #d6d8db;
+        }
+
+        @media (max-width: 500px) {
+            .form-container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <h2>✏️ Edit Room</h2>
+
+        <form action="/room_edit/{{ room.id }}" method="post">
+
+            <label>Room Number</label>
+            <input type="number" name="room_number"
+                   value="{{ room.room_number }}" required>
+
+            <label>Room Type</label>
+            <select name="room_type" required>
+                <option value="Single" {% if room.room_type == "Single" %}selected{% endif %}>Single</option>
+                <option value="Double" {% if room.room_type == "Double" %}selected{% endif %}>Double</option>
+                <option value="Deluxe" {% if room.room_type == "Deluxe" %}selected{% endif %}>Deluxe</option>
+                <option value="Suite" {% if room.room_type == "Suite" %}selected{% endif %}>Suite</option>
+            </select>
+
+            <label>Price (₹)</label>
+            <input type="number" name="price" step="0.01"
+                   value="{{ room.price }}" required>
+
+            <label>Status</label>
+            <select name="status">
+                <option value="Available" {% if room.status == "Available" %}selected{% endif %}>Available</option>
+                <option value="Booked" {% if room.status == "Booked" %}selected{% endif %}>Booked</option>
+                <option value="Maintenance" {% if room.status == "Maintenance" %}selected{% endif %}>Maintenance</option>
+            </select>
+
+            <button type="submit">Update Room</button>
+
+            <a href="/" class="cancel">Cancel</a>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
